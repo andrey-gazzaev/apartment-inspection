@@ -1,0 +1,1 @@
+- [ ] Синхронизировать requirements.txt с project.dependencies через uv export
