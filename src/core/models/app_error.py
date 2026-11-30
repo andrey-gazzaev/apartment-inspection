@@ -4,7 +4,10 @@ This module contains the AppError class.
 
 from enum import Enum
 
-AppErrorEnumType = Enum("AppErrorEnumType", ["not_found", "bad_request", "conflict"])
+AppErrorEnumType = Enum(
+    "AppErrorEnumType",
+    ["not_found", "bad_request", "conflict", "unauthorized", "database"],
+)
 
 
 class AppError(Exception):
