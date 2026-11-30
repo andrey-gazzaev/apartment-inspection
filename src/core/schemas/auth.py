@@ -2,7 +2,7 @@
 This module contains the AuthSchema class.
 """
 
-from datetime import datetime
+from datetime import datetime, timezone
 
 from sqlalchemy import DateTime, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
@@ -28,7 +28,10 @@ class AuthSchema(Base):
     expires_at: Mapped[datetime] = mapped_column(DateTime, index=True, nullable=False)
 
     created_at: Mapped[datetime] = mapped_column(
-        DateTime, index=True, nullable=False, default=datetime.now
+        DateTime,
+        index=True,
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc).replace(tzinfo=None),
     )
 
     revoked_at: Mapped[datetime] = mapped_column(DateTime, index=True, nullable=True)
