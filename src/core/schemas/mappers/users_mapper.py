@@ -1,6 +1,7 @@
 """
 This module contains the UsersSchemasMapper class.
 """
+from src.core.models.register_data import RegisterData
 from src.core.models.user import User
 from src.core.models.user_draft import UserDraft
 from src.core.models.user_patch import UserPatch
@@ -57,7 +58,7 @@ class UsersSchemasMapper:
             last_name=user.last_name,
             email=user.email
         )
-
+        
 USER_SCHEMAS_MAPPER = UsersSchemasMapper()
 """
 This is the instance of the UsersSchemasMapper class.
