@@ -2,6 +2,8 @@
 This module contains the UsersRepository class.
 """
 
+from typing import Any
+
 from fastapi import Depends
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -26,6 +28,12 @@ class UsersRepository:
         This method returns all users.
         """
         return self.db.query(UserSchema).all()
+
+    def get_user_by_email(self, email: str) -> UserSchema | None:
+        """
+        This method returns a user by email.
+        """
+        return self.db.query(UserSchema).filter(UserSchema.email == email).first()
 
     def get_user(self, user_id: int) -> UserSchema:
         """
@@ -107,12 +115,14 @@ class UsersRepository:
             )
 
             if user_exists is not None:
-                raise AppError("User with this email already exists", AppErrorEnumType.conflict)
+                raise AppError(
+                    "User with this email already exists", AppErrorEnumType.conflict
+                )
 
-        changes = {
+        changes: dict[str, Any] = {
             column.name: getattr(user_schema, column.name)
             for column in UserSchema.__table__.columns
-            if column.name != "user_id"
+            if column.name not in ["user_id", "password_hash"]
         }
 
         for field, value in changes.items():
