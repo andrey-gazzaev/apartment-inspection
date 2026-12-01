@@ -59,7 +59,9 @@ ignore_fail = "return_non_zero"
 
 [dependency-groups]
 dev = [
+    "httpx>=0.29.0",
     "mypy>=2.4.1",
     "poethepoet>=0.49.0",
+    "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
