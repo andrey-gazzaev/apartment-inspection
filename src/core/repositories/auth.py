@@ -2,7 +2,7 @@
 This module contains the AuthRepository class.
 """
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import Depends
 from sqlalchemy.exc import IntegrityError
@@ -44,7 +44,7 @@ class AuthRepository:
             self.db.query(AuthSchema)
             .filter(
                 AuthSchema.token_hash == token_hash,
-                AuthSchema.expires_at > datetime.now(timezone.utc).replace(tzinfo=None),
+                AuthSchema.expires_at > datetime.now(UTC).replace(tzinfo=None),
                 AuthSchema.revoked_at.is_(None),
             )
             .first()
@@ -55,7 +55,7 @@ class AuthRepository:
         This method revokes a token.
         """
         self.db.query(AuthSchema).filter(AuthSchema.jti == auth_id).update(
-            {"revoked_at": datetime.now(timezone.utc).replace(tzinfo=None)}
+            {"revoked_at": datetime.now(UTC).replace(tzinfo=None)}
         )
         self.db.commit()
 

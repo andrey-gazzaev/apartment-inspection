@@ -5,7 +5,7 @@ This module contains the AuthService class
 import hashlib
 import os
 import secrets
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import jwt
 from fastapi import Depends
@@ -128,7 +128,7 @@ class AuthService:
         """
         Get the tokens for the user.
         """
-        now = datetime.now(timezone.utc).replace(tzinfo=None)
+        now = datetime.now(UTC).replace(tzinfo=None)
         access_token = jwt.encode(
             {
                 "sub": str(user.user_id),
@@ -143,7 +143,7 @@ class AuthService:
         refresh_token = secrets.token_urlsafe(32)
         token_hash = hashlib.sha256(refresh_token.encode()).hexdigest()
         expires_at = (
-            datetime.now(timezone.utc)
+            datetime.now(UTC)
             + timedelta(minutes=int(refresh_token_expire_minutes or 0))
         ).replace(tzinfo=None)
 

@@ -1,7 +1,6 @@
 """
 This module contains the UsersSchemasMapper class.
 """
-from src.core.models.register_data import RegisterData
 from src.core.models.user import User
 from src.core.models.user_draft import UserDraft
 from src.core.models.user_patch import UserPatch
