@@ -39,7 +39,7 @@ warn_unused_configs = true
 ignore_missing_imports = true
 
 [tool.hatch.build.targets.wheel]
-packages = ["."]
+packages = ["src"]
 
 [tool.poe.tasks]
 test = "pytest"
@@ -52,7 +52,7 @@ sequence = [
 
 [tool.poe.tasks.lint]
 sequence = [
-    { cmd = "ruff check . --fix" },
+    { cmd = "ruff check src --fix" },
     { cmd = "mypy" },
 ]
 ignore_fail = "return_non_zero"
